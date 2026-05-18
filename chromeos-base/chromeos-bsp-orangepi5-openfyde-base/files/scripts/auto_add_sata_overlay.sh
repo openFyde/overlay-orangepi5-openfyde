@@ -40,6 +40,6 @@ _board="$(dd if="$rootdev" bs=1 skip=$offset count=$COUNT 2>/dev/null)"
 dtb="${dtb_map[$_board]}"
 
 [ -z "$dtb" ] && err "can't recognize board type from $rootdev offset $offset"
-echo "fdtfile=$dtb" >> $ENV_FILE
+echo "fdtfile=rockchip/$dtb" >> $ENV_FILE
 
 reboot
