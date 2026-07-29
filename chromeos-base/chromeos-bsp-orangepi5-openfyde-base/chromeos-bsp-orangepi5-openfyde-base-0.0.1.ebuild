@@ -45,6 +45,4 @@ src_install() {
     insinto "/lib/firmware"
     doins firmware/*
 
-    insinto /etc/powerd/board
-    doins board/*
 }
