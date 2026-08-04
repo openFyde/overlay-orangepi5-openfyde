@@ -45,4 +45,10 @@ src_install() {
     insinto "/lib/firmware"
     doins firmware/*
 
+    # RK3588 deep sleep (ARMOFF_LOGOFF) powers off the logic domain,
+    # dropping WL_REG_ON/BT_REG_ON (gpio2/gpio4) so the AP6xxx combo chip
+    # cold-boots and dhd hangs in KSO retries on resume. Suspend to idle
+    # keeps the chip powered; the driver's own PM path then works.
+    insinto "/usr/share/power_manager/board_specific"
+    doins powerd_prefs/suspend_to_idle
 }
